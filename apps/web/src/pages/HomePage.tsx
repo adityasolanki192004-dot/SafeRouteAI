@@ -1,13 +1,54 @@
-export default function HomePage() {
-    return (
-        <div className="p-8">
-            <h1 className="text-3xl font-bold">
-                SafeRoute AI
-            </h1>
+import {
+    Button,
+    Card,
+    Badge,
+    SectionHeader,
+} from "../components/ui";
 
-            <p className="mt-4 text-gray-600">
-                AI-powered urban route safety platform.
-            </p>
+import { useMapStore } from "../store/mapStore";
+
+export default function HomePage() {
+    const {
+        riskScore,
+        setRiskScore,
+    } = useMapStore();
+
+    return (
+        <div className="space-y-6 p-8">
+            <SectionHeader
+                title="SafeRoute AI"
+                subtitle="AI-powered predictive route safety platform"
+            />
+
+            <Card title="Application State">
+                <div className="space-y-4">
+
+                    <Badge color="green">
+                        Frontend Ready
+                    </Badge>
+
+                    <p>
+                        Current Risk Score:
+                        <strong>
+                            {" "}
+                            {riskScore}
+                        </strong>
+                    </p>
+
+                    <Button
+                        onClick={() =>
+                            setRiskScore(
+                                Math.floor(
+                                    Math.random() * 100
+                                )
+                            )
+                        }
+                    >
+                        Generate Risk
+                    </Button>
+
+                </div>
+            </Card>
         </div>
     );
 }

@@ -1,10 +1,15 @@
 import MapView from "../features/map/components/MapView";
+import MapLegend from "../features/map/components/MapLegend";
 
 export default function MapPage() {
     return (
-        <div className="h-full min-h-0 p-4">
-            <div className="h-full min-h-0 rounded-xl bg-white shadow">
+        <div className="relative h-full p-4">
+            <div className="h-full rounded-xl bg-white shadow">
+
                 <MapView />
+
+                <MapLegend />
+
             </div>
         </div>
     );
